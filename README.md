@@ -1,91 +1,16 @@
-# Airbnb Clone
+# React + Vite
 
-A web application inspired by Airbnb that allows users to explore property listings, view accommodation details, and discover places to stay through a user-friendly and responsive interface.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## 🚀 Features
+Currently, two official plugins are available:
 
-- **Property Listings:** Browse available properties and accommodations.
-- **Property Details:** View information about individual properties.
-- **Responsive Design:** Access the application across desktop, tablet, and mobile devices.
-- **User-Friendly Interface:** Enjoy simple navigation and a clean layout.
-- **Search and Explore:** Discover suitable accommodation options.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## 🛠️ Technologies Used
+## React Compiler
 
-Update this section based on the technologies used in your project.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-- **Frontend:** HTML, CSS, JavaScript / React.js
-- **Backend:** Node.js, Express.js
-- **Database:** MySQL
-- **Version Control:** Git and GitHub
+## Expanding the ESLint configuration
 
-## 📦 Installation
-
-Follow these steps to run the project locally.
-
-1. Clone the repository:
-
-   ```bash
-   git clone <your-repository-url>
-   ```
-
-2. Navigate to the project directory:
-
-   ```bash
-   cd airbnb-clone
-   ```
-
-3. Install dependencies (if applicable):
-
-   ```bash
-   npm install
-   ```
-
-4. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-   Use the appropriate command defined in your project's `package.json`.
-
-5. Open the local URL displayed in your terminal.
-
-## 📁 Project Structure
-
-The structure may vary depending on your implementation.
-
-```text
-airbnb-clone/
-├── public/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   ├── assets/
-│   └── App.jsx
-├── package.json
-└── README.md
-```
-
-## 🎯 Project Objective
-
-The objective of this project is to build a rental accommodation platform inspired by Airbnb while improving practical skills in web development, responsive UI design, and application development.
-
-## 🔮 Future Enhancements
-
-- User authentication and authorization
-- Property booking functionality
-- Search filters by location and price
-- Property reviews and ratings
-- Host dashboard for managing listings
-- Payment gateway integration
-
-## 👨‍💻 Author
-
-**Satwik Rao**
-
-- GitHub: https://github.com/Satwik9090
-
-## 📄 License
-
-This project is intended for educational and learning purposes. Add a license file if you choose to distribute it under a specific open-source license.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
