@@ -1,31 +1,48 @@
 import { useNavigate } from "react-router-dom";
-import airbnbLogo from "../../assets/airbnb-logo.png";
+import airbnbLongLogo from "../../assets/airbnb-long-logo.svg";
+
+import {
+  HeaderContainer,
+  LogoContainer,
+  HeaderLogo,
+  SearchContainer,
+  SearchInput,
+  HeaderActions,
+  HostButton,
+  LogoutButton,
+} from "./styledComponent";
 
 const Header = (props) => {
     const { searchInput, setSearchInput } = props;
-    const navigate = useNavigate();
+    const navigateToLogin = useNavigate();
+    const navigateToMyHotels = useNavigate();
 
     const onClickLogoutBtn = () => {
-        navigate("/login");
+        navigateToLogin("/login");
     }
 
-    const onChangeSearchInput = (event) => {
-        setSearchInput(event.target.value);
+    const onClickHostBtn = () => {
+        navigateToMyHotels("/my-listings");
     }
 
     return (
-        <nav className="header-container">
-            <div>
-                <img src={airbnbLogo} alt="AirBnb Logo" className="header-logo" />
-            </div>
-            <div className="search-container">
-                <input type='search' placeholder='Search' value={searchInput} className='search-input' onChange={onChangeSearchInput} />
-            </div>
-            <div>
-                <button className="host-button">Become a Host</button>
-                <button className="logout-button" onClick={onClickLogoutBtn}>Logout</button>
-            </div>
-        </nav>
+        <HeaderContainer>
+            <LogoContainer>
+                <HeaderLogo src={airbnbLongLogo} alt="AirBnb Logo" />
+            </LogoContainer>
+            <SearchContainer>
+                <SearchInput
+                    type="search"
+                    placeholder="Search"
+                    value={searchInput}
+                    onChange={event => setSearchInput(event.target.value)}
+                />
+            </SearchContainer>
+            <HeaderActions>
+                <HostButton onClick={onClickHostBtn}>Become a Host</HostButton>
+                <LogoutButton onClick={onClickLogoutBtn}>Logout</LogoutButton>
+            </HeaderActions>
+        </HeaderContainer>
     );
 };
 
