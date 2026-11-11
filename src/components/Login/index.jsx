@@ -1,20 +1,29 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-import api from "../../utils/api";
-import airbnbShortLogo from "../../assets/airbnb-small-logo.svg";
+import api from '../../utils/api';
+import airbnbShortLogo from '../../assets/airbnb-small-logo.svg';
 
-import {LoginFormContainer, LoginHeader,
+import {
+  LoginFormContainer,
+  LoginHeader,
   AirbnbLogo,
-  LoginHeading, FormContainer, InputField, LoginButton, ErrorMessage, ButtonLoader, Spinner} from './styledComponent'
+  LoginHeading,
+  FormContainer,
+  InputField,
+  LoginButton,
+  ErrorMessage,
+  ButtonLoader,
+  Spinner,
+} from './styledComponent';
 
 const Login = () => {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('');
 
   const [showSubmitError, setShowSubmitError] = useState(false);
-  const [errorMsg, setErrorMsg] = useState("");
+  const [errorMsg, setErrorMsg] = useState('');
   const [isLogin, setLogin] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -25,32 +34,29 @@ const Login = () => {
     event.preventDefault();
 
     setShowSubmitError(false);
-    setErrorMsg("");
+    setErrorMsg('');
     setLoading(true);
 
     try {
-      const response = await api.post("/auth/login", {
+      const response = await api.post('/auth/login', {
         email,
-        password
+        password,
       });
 
-      console.log("Login successful:", response.data);
+      console.log('Login successful:', response.data);
 
       // Clear form
-      setEmail("");
-      setPassword("");
+      setEmail('');
+      setPassword('');
 
       // Navigate after successful login
-      navigate("/home");
-
+      navigate('/');
     } catch (error) {
       setShowSubmitError(true);
 
       setErrorMsg(
-        error.response?.data?.message ||
-        "Login failed. Please try again."
+        error.response?.data?.message || 'Login failed. Please try again.',
       );
-
     } finally {
       setLoading(false);
     }
@@ -61,34 +67,32 @@ const Login = () => {
     event.preventDefault();
 
     setShowSubmitError(false);
-    setErrorMsg("");
+    setErrorMsg('');
     setLoading(true);
 
     try {
-      const response = await api.post("/auth/signup", {
+      const response = await api.post('/auth/signup', {
         name: username,
         email,
-        password
+        password,
       });
 
-      console.log("Signup successful:", response.data);
+      console.log('Signup successful:', response.data);
 
       // Clear form
-      setUsername("");
-      setEmail("");
-      setPassword("");
+      setUsername('');
+      setEmail('');
+      setPassword('');
 
       // Navigate after successful registration
-      navigate("/home");
-
+      navigate('/home');
     } catch (error) {
       setShowSubmitError(true);
 
       setErrorMsg(
         error.response?.data?.message ||
-        "Registration failed. Please try again."
+          'Registration failed. Please try again.',
       );
-
     } finally {
       setLoading(false);
     }
@@ -98,62 +102,55 @@ const Login = () => {
     // LOGIN FORM
     <div>
       <LoginFormContainer>
-        <FormContainer
-          onSubmit={handleLoginForm}
-        >
+        <FormContainer onSubmit={handleLoginForm}>
           <LoginHeader>
             <AirbnbLogo src={airbnbShortLogo} alt='Airbnb Logo' />
             <LoginHeading>Login on AirBnb</LoginHeading>
           </LoginHeader>
-          
+
           <div>
             <InputField
-              type="email"
+              type='email'
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              placeholder="Email"
+              placeholder='Email'
               required
             />
           </div>
 
           <div>
             <InputField
-              type="password"
+              type='password'
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              placeholder="Password"
+              placeholder='Password'
               required
             />
           </div>
 
-          <LoginButton
-            type="submit"
-            disabled={loading}
-          >
+          <LoginButton type='submit' disabled={loading}>
             {loading ? (
               <ButtonLoader>
                 <Spinner />
                 Logging in...
               </ButtonLoader>
             ) : (
-              "Login"
+              'Login'
             )}
           </LoginButton>
 
           {showSubmitError && (
-            <ErrorMessage className="error-message">
-              {errorMsg}
-            </ErrorMessage>
+            <ErrorMessage className='error-message'>{errorMsg}</ErrorMessage>
           )}
 
           <p>
             Don't have an account?
             <button
-              type="button"
+              type='button'
               onClick={() => {
                 setLogin(false);
                 setShowSubmitError(false);
-                setErrorMsg("");
+                setErrorMsg('');
               }}
             >
               Sign Up
@@ -162,15 +159,11 @@ const Login = () => {
         </FormContainer>
       </LoginFormContainer>
     </div>
-
   ) : (
     // SIGNUP FORM
-    <div className="login-form-container">
+    <div className='login-form-container'>
       <LoginFormContainer>
-        <FormContainer
-          className="form-container"
-          onSubmit={handleSignUpForm}
-        >
+        <FormContainer className='form-container' onSubmit={handleSignUpForm}>
           <LoginHeader>
             <AirbnbLogo src={airbnbShortLogo} alt='Airbnb Logo' />
             <LoginHeading>SignUp on AirBnb</LoginHeading>
@@ -178,10 +171,10 @@ const Login = () => {
 
           <div>
             <InputField
-              type="text"
+              type='text'
               value={username}
               onChange={(event) => setUsername(event.target.value)}
-              placeholder="Username"
+              placeholder='Username'
               required
               minLength={2}
             />
@@ -189,54 +182,52 @@ const Login = () => {
 
           <div>
             <InputField
-              type="email"
+              type='email'
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              placeholder="Email"
+              placeholder='Email'
               required
             />
           </div>
 
           <div>
             <InputField
-              type="password"
+              type='password'
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              placeholder="Password"
+              placeholder='Password'
               minLength={8}
               required
             />
           </div>
 
           <LoginButton
-              type="submit"
-              className="login-button"
-              disabled={loading}
+            type='submit'
+            className='login-button'
+            disabled={loading}
           >
-              {loading ? (
-                  <ButtonLoader>
-                      <Spinner />
-                      Creating account...
-                  </ButtonLoader>
-              ) : (
-                  "Sign Up"
-              )}
+            {loading ? (
+              <ButtonLoader>
+                <Spinner />
+                Creating account...
+              </ButtonLoader>
+            ) : (
+              'Sign Up'
+            )}
           </LoginButton>
 
           {showSubmitError && (
-            <ErrorMessage className="error-message">
-              {errorMsg}
-            </ErrorMessage>
+            <ErrorMessage className='error-message'>{errorMsg}</ErrorMessage>
           )}
 
           <p>
             Already have an account?
             <button
-              type="button"
+              type='button'
               onClick={() => {
                 setLogin(true);
                 setShowSubmitError(false);
-                setErrorMsg("");
+                setErrorMsg('');
               }}
             >
               Login

@@ -3,11 +3,20 @@ import styled from 'styled-components';
 export const ListingDetailsContainer = styled.div`
   width: 100%;
   min-height: 100vh;
-  margin: 0;
-  padding: 20px 40px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  box-sizing: border-box;
   font-family: Arial, sans-serif;
   color: #222;
   background-color: #fff;
+
+  @media (max-width: 768px) {
+    padding: 20px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 15px;
+  }
 `;
 
 export const BackButton = styled.button`
@@ -53,14 +62,20 @@ export const ListingHeader = styled.div`
 export const ListingImages = styled.div`
   display: grid;
   grid-template-columns: 1.5fr 1fr;
-  gap: 12px;
+  gap: 10px;
+  width: 100%;
   height: 420px;
   overflow: hidden;
-  border-radius: 15px;
+  border-radius: 12px;
 
   @media (max-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+    height: 300px;
+  }
+
+  @media (max-width: 480px) {
     grid-template-columns: 1fr;
-    height: 350px;
+    height: auto;
   }
 `;
 
@@ -68,10 +83,11 @@ export const MainImage = styled.img`
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 15px 0 0 15px;
+  display: block;
 
-  @media (max-width: 768px) {
-    border-radius: 12px;
+  @media (max-width: 480px) {
+    height: 250px;
+    border-radius: 10px;
   }
 `;
 
@@ -79,17 +95,18 @@ export const SecondaryImage = styled.img`
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 0 15px 15px 0;
+  display: block;
 
-  @media (max-width: 768px) {
-    display: none;
+  @media (max-width: 480px) {
+    height: 220px;
+    border-radius: 10px;
   }
 `;
 
 export const ListingContent = styled.div`
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: 60px;
+  gap: 40px;
   margin-top: 35px;
 
   @media (max-width: 768px) {

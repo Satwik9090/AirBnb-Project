@@ -1,46 +1,72 @@
-import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 
-import {ListingDetailsContainer, ListingHeader, BackButton, ListingImages, MainImage, SecondaryImage, ListingContent, ListingInfo, ListingDescription, ListingPriceCard, ReserveButton} from './styledComponent';
+import {
+  ListingDetailsContainer,
+  ListingHeader,
+  BackButton,
+  ListingImages,
+  MainImage,
+  SecondaryImage,
+  ListingContent,
+  ListingInfo,
+  ListingDescription,
+  ListingPriceCard,
+  ReserveButton,
+} from './styledComponent';
 
 const ListingDetails = () => {
   const [listingInfo, setListingInfo] = useState({});
+
   const navigate = useNavigate();
-  const {id} = useParams();
+  const { id } = useParams();
 
   const onClickBack = () => {
     navigate(-1);
   };
 
   useEffect(() => {
-  const getListingData = async () => {
-    const response = await fetch(`http://localhost:5000/api/listings/`);
-    const data = await response.json();
+    const getListingData = async () => {
+      try {
+        const response = await fetch(`http://localhost:5000/api/listings/`);
 
-    if (response.ok) {
-      const desiredListing = data.listings.find(listing => listing.id === parseInt(id));
-      console.log('DesiredListing: ', desiredListing);
-      const formattedData = {
-        title: desiredListing.title,
-        location: desiredListing.location,
-        country: desiredListing.country,
-        description: desiredListing.description,
-        price: desiredListing.price,
-        imgUrl1: desiredListing.img_url_1,
-        imgUrl2: desiredListing.img_url_2
-      };
-      setListingInfo(formattedData);
-    }
-  };
+        const data = await response.json();
 
-  getListingData();
-}, [id]);
+        if (!response.ok) {
+          throw new Error('Unable to fetch listing.');
+        }
+
+        const desiredListing = data.listings.find(
+          (listing) => listing.id === parseInt(id, 10),
+        );
+
+        if (!desiredListing) {
+          throw new Error('Listing not found.');
+        }
+
+        const formattedData = {
+          title: desiredListing.title,
+          location: desiredListing.location,
+          country: desiredListing.country,
+          description: desiredListing.description,
+          price: desiredListing.price,
+          imgUrl1: desiredListing.img_url_1,
+          imgUrl2: desiredListing.img_url_2,
+        };
+
+        setListingInfo(formattedData);
+      } catch (error) {
+        console.error('Listing fetch error:', error);
+      }
+    };
+
+    getListingData();
+  }, [id]);
 
   return (
     <ListingDetailsContainer>
-        <BackButton onClick={onClickBack}>
-            ← Back
-        </BackButton>
+      <BackButton onClick={onClickBack}>← Back</BackButton>
+
       <ListingHeader>
         <h1>{listingInfo.title}</h1>
         <p>
@@ -49,24 +75,16 @@ const ListingDetails = () => {
       </ListingHeader>
 
       <ListingImages>
-        <MainImage
-          src={listingInfo.imgUrl1}
-          alt="Main property"
-        />
+        <MainImage src={listingInfo.imgUrl1} alt='Main property' />
 
-        <SecondaryImage
-          src={listingInfo.imgUrl2}
-          alt="Property interior"
-        />
+        <SecondaryImage src={listingInfo.imgUrl2} alt='Property interior' />
       </ListingImages>
 
       <ListingContent>
         <ListingInfo>
           <h2>About this property</h2>
 
-          <ListingDescription>
-            {listingInfo.description}
-          </ListingDescription>
+          <ListingDescription>{listingInfo.description}</ListingDescription>
 
           <hr />
 

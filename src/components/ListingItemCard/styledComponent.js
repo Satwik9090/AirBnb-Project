@@ -48,3 +48,28 @@ export const ListingPrice = styled.p`
     font-weight: 600;
   }
 `;
+
+export const HostActions = styled.div`
+  display: flex;
+  gap: 10px;
+  padding: 10px 0;
+
+  button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  button:first-child {
+    background: #222;
+    color: white;
+  }
+
+  button:last-child {
+    background: #ffe5e5;
+    color: #d93025;
+  }
+`;
