@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
+import BookingModal from '../BookingModal';
+import Reviews from '../Reviews';
+
 import {
   ListingDetailsContainer,
   ListingHeader,
@@ -17,6 +20,7 @@ import {
 
 const ListingDetails = () => {
   const [listingInfo, setListingInfo] = useState({});
+  const [showBookingModal, setShowBookingModal] = useState(false);
 
   const navigate = useNavigate();
   const { id } = useParams();
@@ -45,6 +49,7 @@ const ListingDetails = () => {
         }
 
         const formattedData = {
+          id: desiredListing.id,
           title: desiredListing.title,
           location: desiredListing.location,
           country: desiredListing.country,
@@ -98,11 +103,20 @@ const ListingDetails = () => {
           <h2>₹{listingInfo.price}</h2>
           <span> per night</span>
 
-          <ReserveButton>Reserve</ReserveButton>
+          <ReserveButton onClick={() => setShowBookingModal(true)}>
+            Reserve
+          </ReserveButton>
 
           <p>You won't be charged yet</p>
         </ListingPriceCard>
       </ListingContent>
+      <Reviews listingId={listingInfo.id} />
+      {showBookingModal && (
+        <BookingModal
+          listing={listingInfo}
+          onClose={() => setShowBookingModal(false)}
+        />
+      )}
     </ListingDetailsContainer>
   );
 };

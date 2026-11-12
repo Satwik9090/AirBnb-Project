@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { Link } from 'react-router-dom';
 
 // Main card
 export const ListingCard = styled.li`
@@ -13,14 +14,34 @@ export const ListingCard = styled.li`
   }
 `;
 
+export const ListingLink = styled(Link)`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  text-decoration: none;
+  text-align: left;
+`;
+
 // Property image
+
 export const ListingImage = styled.img`
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  max-width: 260px;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 12px;
   background-color: #f1f1f1;
+
+  @media (max-width: 768px) {
+    max-width: 220px;
+  }
+
+  @media (max-width: 480px) {
+    max-width: 100%;
+    aspect-ratio: 16 / 10;
+  }
 `;
 
 // Property title
@@ -51,25 +72,42 @@ export const ListingPrice = styled.p`
 
 export const HostActions = styled.div`
   display: flex;
-  gap: 10px;
-  padding: 10px 0;
+  gap: 12px;
 
   button {
-    flex: 1;
-    padding: 10px;
+    padding: 9px 20px;
     border: none;
-    border-radius: 6px;
-    cursor: pointer;
+    border-radius: 7px;
+    font-size: 14px;
     font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
   }
 
   button:first-child {
-    background: #222;
-    color: white;
+    background: #f1f1f1;
+    color: #333;
+
+    &:hover {
+      background: #e2e2e2;
+    }
   }
 
   button:last-child {
-    background: #ffe5e5;
+    background: #fff0f0;
     color: #d93025;
+
+    &:hover {
+      background: #ffe0e0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    gap: 8px;
+
+    button {
+      flex: 1;
+      padding: 10px;
+    }
   }
 `;

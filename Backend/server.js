@@ -9,6 +9,8 @@ const rateLimit = require('express-rate-limit');
 const authRoutes = require('./routes/userRoutes');
 const listingRoute = require('./routes/listingRoute');
 const hostRoutes = require('./routes/hostRoute');
+const bookingRoute = require('./routes/bookingRoute');
+const reviewRoute = require('./routes/reviewRoute');
 
 const app = express();
 
@@ -45,6 +47,8 @@ const authLimiter = rateLimit({
 app.use('/api/auth', authLimiter, authRoutes);
 app.use('/api/listings', listingRoute);
 app.use('/api/hosts', hostRoutes);
+app.use('/api/bookings', bookingRoute);
+app.use('/api/reviews', reviewRoute);
 
 // Home route
 app.get('/', (req, res) => {

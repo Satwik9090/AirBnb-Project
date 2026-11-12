@@ -3,9 +3,11 @@ import { useNavigate } from 'react-router-dom';
 
 import api from '../../utils/api';
 
-import EditListingModal from '../EditListingModal/EditListingModal';
-import CreateListingModal from '../CreateListingModal/CreateListingModal';
+import EditListingModal from '../EditListingModal';
+import CreateListingModal from '../CreateListingModal';
 import ListingItemCard from '../ListingItemCard';
+import BookingRequests from '../BookingRequest';
+import ConfirmedBookings from '../ConfirmedBookings';
 
 import {
   DashboardContainer,
@@ -147,6 +149,9 @@ const MyListingDashboard = () => {
           </EmptyMessage>
         )}
       </ListingSection>
+
+      <BookingRequests />
+      <ConfirmedBookings />
 
       {showModal && (
         <CreateListingModal

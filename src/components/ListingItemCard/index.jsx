@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import formatPrice from '../../utils/formatPrice';
 
 import {
@@ -6,6 +5,8 @@ import {
   ListingImage,
   ListingTitle,
   ListingPrice,
+  HostActions,
+  ListingLink,
 } from './styledComponent';
 
 const ListingItemCard = ({
@@ -16,7 +17,7 @@ const ListingItemCard = ({
 }) => {
   return (
     <ListingCard>
-      <Link to={`/listing/${listingDetails.id}`}>
+      <ListingLink to={`/listing/${listingDetails.id}`}>
         <ListingImage
           src={listingDetails.img_url_1}
           alt={listingDetails.title}
@@ -28,10 +29,10 @@ const ListingItemCard = ({
         <ListingPrice>
           <strong>{formatPrice(listingDetails.price)}</strong> /night
         </ListingPrice>
-      </Link>
+      </ListingLink>
 
       {isHost && (
-        <div className='host-actions'>
+        <HostActions>
           <button type='button' onClick={() => onEdit(listingDetails)}>
             Edit
           </button>
@@ -39,7 +40,7 @@ const ListingItemCard = ({
           <button type='button' onClick={() => onDelete(listingDetails.id)}>
             Delete
           </button>
-        </div>
+        </HostActions>
       )}
     </ListingCard>
   );
