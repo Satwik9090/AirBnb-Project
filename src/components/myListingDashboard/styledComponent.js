@@ -2,17 +2,16 @@ import styled from 'styled-components';
 
 export const DashboardContainer = styled.div`
   width: 100%;
-  max-width: 100%;
   min-height: 100vh;
-  margin: 0 auto;
+  margin: 0;
   padding: 40px 30px;
   box-sizing: border-box;
+
   font-family: Arial, sans-serif;
   color: #222;
   background: #fff;
 
   @media (max-width: 1200px) {
-    max-width: 100%;
     padding: 35px 25px;
   }
 
@@ -27,52 +26,49 @@ export const DashboardContainer = styled.div`
   @media (max-width: 320px) {
     padding: 18px 12px;
   }
-
-  @media (min-width: 1600px) {
-    max-width: 1400px;
-    padding: 50px 40px;
-  }
 `;
 
 export const DashboardHeader = styled.div`
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
   align-items: center;
   gap: 20px;
+
   padding-bottom: 30px;
   border-bottom: 1px solid #eee;
   margin-bottom: 40px;
 
-  h1 {
-    font-size: 28px;
-    line-height: 1.3;
-    margin: 0 0 8px;
-    color: #222222;
-  }
-
-  p {
-    color: #888;
-    font-size: 14px;
-    line-height: 1.5;
-    margin: 0;
-  }
-
-  @media (max-width: 768px) {
-    padding-bottom: 25px;
-    margin-bottom: 30px;
+  /* Heading in the center */
+  .dashboard-title {
+    text-align: center;
 
     h1 {
-      font-size: 25px;
+      font-size: 28px;
+      line-height: 1.3;
+      margin: 0 0 8px;
+      color: #222;
+    }
+
+    p {
+      color: #888;
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 0;
     }
   }
 
-  @media (max-width: 600px) {
-    flex-direction: column;
-    align-items: stretch;
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr 1fr;
     gap: 20px;
 
-    h1 {
-      font-size: 23px;
+    .dashboard-title {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      text-align: center;
+
+      h1 {
+        font-size: 25px;
+      }
     }
   }
 
@@ -80,23 +76,44 @@ export const DashboardHeader = styled.div`
     padding-bottom: 20px;
     margin-bottom: 25px;
 
-    h1 {
+    gap: 15px;
+
+    .dashboard-title h1 {
       font-size: 21px;
     }
 
-    p {
+    .dashboard-title p {
       font-size: 13px;
     }
   }
+`;
 
-  @media (min-width: 1600px) {
-    h1 {
-      font-size: 32px;
-    }
+export const BackButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  max-width: 70px;
+  background: #ffffff;
+  color: #333333;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
 
-    p {
-      font-size: 15px;
-    }
+  span {
+    font-size: 20px;
+  }
+
+  &:hover {
+    background: #f7f7f7;
+  }
+
+  @media (max-width: 480px) {
+    top: 10px;
+    left: 10px;
+    padding: 8px 13px;
   }
 `;
 
@@ -104,9 +121,11 @@ export const AddButton = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
+  justify-self: flex-end;
   gap: 10px;
   flex-shrink: 0;
   background: #ff385c;
+  max-width: 220px;
   color: white;
   border: none;
   padding: 13px 20px;

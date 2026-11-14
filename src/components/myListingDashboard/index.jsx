@@ -16,6 +16,7 @@ import {
   ListingSection,
   ListingList,
   EmptyMessage,
+  BackButton,
 } from './styledComponent';
 
 const MyListingDashboard = () => {
@@ -66,6 +67,11 @@ const MyListingDashboard = () => {
     };
   }, [navigate, refreshKey]);
 
+  // Navigate back to the previous page
+  const handleBack = () => {
+    navigate(-1);
+  };
+
   // Refresh dashboard after creating a listing
   const handleListingCreated = () => {
     setShowModal(false);
@@ -105,7 +111,11 @@ const MyListingDashboard = () => {
   return (
     <DashboardContainer>
       <DashboardHeader>
-        <div>
+        <BackButton type='button' onClick={handleBack}>
+          Back
+        </BackButton>
+
+        <div className='dashboard-title'>
           <h1>Host New Hotel</h1>
           <p>Share your property with travelers around the world.</p>
         </div>

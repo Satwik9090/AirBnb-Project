@@ -3,17 +3,27 @@ import api from '../../utils/api';
 
 import {
   ReviewsContainer,
+  ReviewsHeader,
   ReviewsHeading,
+  ReviewCount,
   ReviewsList,
   ReviewCard,
+  ReviewTop,
+  GuestInfo,
+  GuestAvatar,
   GuestName,
+  ReviewMeta,
   Rating,
   ReviewComment,
   ReviewDate,
+  EmptyState,
+  EmptyIcon,
+  EmptyTitle,
   EmptyMessage,
+  StatusMessage,
 } from './styledComponent';
 
-const Reviews = ({ listingId }) => {
+const Reviews = ({ listingId, refreshTrigger }) => {
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -25,10 +35,10 @@ const Reviews = ({ listingId }) => {
         setError('');
 
         const response = await api.get(`/reviews/${listingId}`);
-        setReviews(response.data.reviews);
+        setReviews(response.data.reviews || []);
       } catch (error) {
         console.error('Error fetching reviews:', error);
-        setError('Unable to load reviews.');
+        setError('We couldn’t load the reviews. Please try again.');
       } finally {
         setLoading(false);
       }
@@ -37,38 +47,63 @@ const Reviews = ({ listingId }) => {
     if (listingId) {
       fetchReviews();
     }
-  }, [listingId]);
+  }, [listingId, refreshTrigger]);
 
-  if (loading) return <p>Loading reviews...</p>;
-
-  if (error) return <p>{error}</p>;
+  const formatDate = (date) => {
+    return new Date(date).toLocaleDateString('en-IN', {
+      month: 'long',
+      year: 'numeric',
+    });
+  };
 
   return (
     <ReviewsContainer>
-      <ReviewsHeading>Guest Reviews ({reviews.length})</ReviewsHeading>
+      <ReviewsHeader>
+        <ReviewsHeading>Guest reviews</ReviewsHeading>
+        <ReviewCount>
+          {reviews.length} {reviews.length === 1 ? 'review' : 'reviews'}
+        </ReviewCount>
+      </ReviewsHeader>
 
-      {reviews.length === 0 ? (
-        <EmptyMessage>
-          No reviews yet. Be the first to review this listing!
-        </EmptyMessage>
+      {loading ? (
+        <StatusMessage>Loading reviews...</StatusMessage>
+      ) : error ? (
+        <StatusMessage>{error}</StatusMessage>
+      ) : reviews.length === 0 ? (
+        <EmptyState>
+          <EmptyIcon>☆</EmptyIcon>
+          <EmptyTitle>No reviews yet</EmptyTitle>
+          <EmptyMessage>
+            Be the first to share your experience at this listing.
+          </EmptyMessage>
+        </EmptyState>
       ) : (
         <ReviewsList>
           {reviews.map((review) => (
             <ReviewCard key={review.id}>
-              <GuestName>{review.guest_name}</GuestName>
+              <ReviewTop>
+                <GuestInfo>
+                  <GuestAvatar>
+                    {(review.guest_name || 'G').charAt(0).toUpperCase()}
+                  </GuestAvatar>
 
-              <Rating>
-                {'★'.repeat(review.rating)}
-                {'☆'.repeat(5 - review.rating)}
-              </Rating>
+                  <div>
+                    <GuestName>{review.guest_name || 'Guest'}</GuestName>
+                    <ReviewMeta>
+                      <ReviewDate>{formatDate(review.created_at)}</ReviewDate>
+                    </ReviewMeta>
+                  </div>
+                </GuestInfo>
+
+                <Rating aria-label={`${review.rating} out of 5 stars`}>
+                  {'★'.repeat(review.rating)}
+                  <span>{'☆'.repeat(5 - review.rating)}</span>
+                </Rating>
+              </ReviewTop>
 
               <ReviewComment>
                 {review.comment || 'No written comment.'}
               </ReviewComment>
-
-              <ReviewDate>
-                {new Date(review.created_at).toLocaleDateString()}
-              </ReviewDate>
             </ReviewCard>
           ))}
         </ReviewsList>

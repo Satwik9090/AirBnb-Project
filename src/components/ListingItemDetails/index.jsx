@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 import BookingModal from '../BookingModal';
 import Reviews from '../Reviews';
+import ReviewForm from '../ReviewForm';
 
 import {
   ListingDetailsContainer,
@@ -21,6 +22,7 @@ import {
 const ListingDetails = () => {
   const [listingInfo, setListingInfo] = useState({});
   const [showBookingModal, setShowBookingModal] = useState(false);
+  const [reviewRefresh, setReviewRefresh] = useState(0);
 
   const navigate = useNavigate();
   const { id } = useParams();
@@ -70,7 +72,7 @@ const ListingDetails = () => {
 
   return (
     <ListingDetailsContainer>
-      <BackButton onClick={onClickBack}>← Back</BackButton>
+      <BackButton onClick={onClickBack}>Back</BackButton>
 
       <ListingHeader>
         <h1>{listingInfo.title}</h1>
@@ -110,7 +112,12 @@ const ListingDetails = () => {
           <p>You won't be charged yet</p>
         </ListingPriceCard>
       </ListingContent>
-      <Reviews listingId={listingInfo.id} />
+      <ReviewForm
+        listingId={listingInfo.id}
+        onReviewSubmitted={() => setReviewRefresh((prev) => prev + 1)}
+      />
+
+      <Reviews listingId={listingInfo.id} refreshTrigger={reviewRefresh} />
       {showBookingModal && (
         <BookingModal
           listing={listingInfo}

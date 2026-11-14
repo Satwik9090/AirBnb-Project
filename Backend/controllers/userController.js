@@ -16,9 +16,7 @@ const cookieOptions = {
   path: '/',
 };
 
-// ==========================
 // SIGNUP
-// ==========================
 
 const signup = async (req, res) => {
   try {
@@ -108,9 +106,7 @@ const signup = async (req, res) => {
   }
 };
 
-// ==========================
 // LOGIN
-// ==========================
 
 const login = async (req, res) => {
   try {
@@ -175,9 +171,7 @@ const login = async (req, res) => {
   }
 };
 
-// ==========================
 // LOGOUT
-// ==========================
 
 const logout = (req, res) => {
   res.clearCookie('token', {
@@ -193,9 +187,7 @@ const logout = (req, res) => {
   });
 };
 
-// ==========================
 // GET LOGGED-IN USER
-// ==========================
 
 const getMe = async (req, res) => {
   try {
